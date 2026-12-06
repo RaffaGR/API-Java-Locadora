@@ -1,0 +1,23 @@
+package br.com.locadora;
+
+// "console.log" do projeto: imprime mensagens organizadas por CAMADA, com recuo,
+// para VER no console o caminho que cada requisição percorre:
+//
+// [CONTROLLER] POST /locacoes ...
+//     [SERVICE] LocacaoService.alugar ...
+//         [MODEL] Exemplar L1-F1: DISPONIVEL -> ALUGADO
+//
+// O método é "static": chamamos Log.registrar(...) direto pela classe, sem "new".
+// Na UML isso é uma DEPENDÊNCIA FORTE (acoplamento estático), igual à classe Log da revisão.
+public class Log {
+
+    public static void registrar(String camada, String mensagem) {
+        String recuo = "";                                  // CONTROLLER, ERRO, INICIO: sem recuo
+        if (camada.equals("SERVICE")) {
+            recuo = "    ";                                 // 4 espaços
+        } else if (camada.equals("MODEL") || camada.equals("EMAIL") || camada.equals("PAINEL")) {
+            recuo = "        ";                             // 8 espaços
+        }
+        System.out.println(recuo + "[" + camada + "] " + mensagem);
+    }
+}

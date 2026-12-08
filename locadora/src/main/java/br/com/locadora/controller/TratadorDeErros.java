@@ -8,6 +8,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import br.com.locadora.exception.RegraDeNegocioException;
+
 // Tradutor de ERROS para respostas HTTP.
 // @RestControllerAdvice = "vigia" todos os controllers: se qualquer código (service, model...)
 // lançar uma exceção com "throw", ela sobe até aqui e vira um JSON {"erro": "mensagem"}.
@@ -32,6 +34,18 @@ public class TratadorDeErros {
     @ExceptionHandler(IllegalStateException.class)
     public ResponseEntity<Map<String, String>> conflito(IllegalStateException e) {
         return responder(HttpStatus.CONFLICT, e.getMessage());
+    }
+
+    // 409 Conflict COM CÓDIGO: é a nossa exceção própria, que é filha de IllegalStateException.
+    // Quando duas exceções servem, o Spring escolhe o handler MAIS ESPECÍFICO: a RegraDeNegocioException
+    // cai aqui, e as outras IllegalStateException continuam caindo no conflito() acima.
+    // Resposta: {"erro": "...", "codigo": "SEM_EXEMPLAR_DISPONIVEL"}
+    @ExceptionHandler(RegraDeNegocioException.class)
+    public ResponseEntity<Map<String, String>> regraDeNegocio(RegraDeNegocioException e) {
+        Map<String, String> corpo = new HashMap<>();
+        corpo.put("erro", e.getMessage());
+        corpo.put("codigo", e.getCodigo().name());
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(corpo);
     }
 
     // Monta a resposta: código HTTP + corpo {"erro": "..."}

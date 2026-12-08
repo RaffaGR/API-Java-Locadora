@@ -1,0 +1,25 @@
+spring.application.name=locadora
+
+# ===================== BANCO DE DADOS (H2) =====================
+# H2 = banco de dados SQL feito em Java (nao precisa instalar nada).
+# "file:" grava num arquivo dentro da pasta "dados" do projeto,
+# entao os dados CONTINUAM la quando voce reinicia a API.
+# WRITE_DELAY=0 = grava no arquivo NA HORA (sem isso, parar a API logo
+# depois de uma requisicao pode perder a ultima gravacao).
+spring.datasource.url=jdbc:h2:file:./dados/locadora;WRITE_DELAY=0
+spring.datasource.username=sa
+spring.datasource.password=
+
+# ===================== JPA / HIBERNATE =====================
+# update = o Hibernate cria/atualiza as TABELAS sozinho a partir das classes @Entity
+spring.jpa.hibernate.ddl-auto=update
+# mostra no console cada SQL que o Hibernate executa (o "console.log" do Repository)
+spring.jpa.show-sql=true
+# mantem a conexao com o banco aberta durante a requisicao inteira
+# (deixar escrito tambem desliga um aviso amarelo que aparece ao subir)
+spring.jpa.open-in-view=true
+
+# ===================== CONSOLE WEB DO H2 =====================
+# abre http://localhost:8080/h2-console para ver as tabelas pelo navegador
+spring.h2.console.enabled=true
+spring.h2.console.path=/h2-console
